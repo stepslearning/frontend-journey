@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Front-End Angular or React — Your Journey | Steps Learning</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:      #080c18;
+    --surface: #0f1623;
+    --border:  #1c2b40;
+    --cyan:    #00d4ff;
+    --blue:    #2563eb;
+    --green:   #10b981;
+    --amber:   #f59e0b;
+    --pink:    #ec4899;
+    --violet:  #7c3aed;
+    --orange:  #f97316;
+    --text:    #e2e8f0;
+    --muted:   #5a7096;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* PROGRESS */
+  .pbar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--pink)); z-index: 999; }
+
+  /* HERO */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: 100px 24px 80px; text-align: center;
+    background: radial-gradient(ellipse 90% 65% at 50% -5%, #0b1f3a 0%, transparent 68%);
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 52px 52px; opacity: .26;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Courier New', monospace; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--cyan); border: 1px solid var(--cyan); border-radius: 4px; padding: 4px 14px; margin-bottom: 26px; position: relative;
+  }
+  .hero h1 { font-size: 3.6rem; font-weight: 700; line-height: 1.06; letter-spacing: -.03em; position: relative; margin-bottom: 20px; }
+  .hero h1 .c1 { color: var(--cyan); }
+  .hero h1 .c2 { color: var(--pink); }
+  .hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 580px; margin: 0 auto 48px; position: relative; }
+  .hero-stats { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .stat-pill {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 100px; padding: 9px 24px; display: flex; align-items: center; gap: 10px;
+  }
+  .stat-pill strong { font-size: 1.4rem; font-weight: 700; color: var(--cyan); font-family: 'Courier New', monospace; }
+  .stat-pill span { font-size: .82rem; color: var(--muted); }
+
+  /* CHOICE BANNER */
+  .choice-banner {
+    max-width: 860px; margin: 0 auto; padding: 0 24px 72px;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0;
+  }
+  .choice-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 30px; text-align: center;
+  }
+  .choice-card.angular { border-color: rgba(0,212,255,.3); }
+  .choice-card.react   { border-color: rgba(236,72,153,.3); }
+  .choice-icon { font-size: 2.4rem; margin-bottom: 10px; }
+  .choice-name { font-size: 1.3rem; font-weight: 700; margin-bottom: 6px; }
+  .angular .choice-name { color: var(--cyan); }
+  .react   .choice-name { color: var(--pink); }
+  .choice-hours {
+    display: inline-block; font-family: 'Courier New', monospace; font-size: .8rem;
+    padding: 4px 14px; border-radius: 100px; margin-bottom: 12px;
+  }
+  .angular .choice-hours { color: var(--cyan); background: rgba(0,212,255,.1); border: 1px solid rgba(0,212,255,.25); }
+  .react   .choice-hours { color: var(--pink); background: rgba(236,72,153,.1); border: 1px solid rgba(236,72,153,.25); }
+  .choice-desc { font-size: .85rem; color: var(--muted); }
+  .choice-or { width: 60px; text-align: center; font-size: 1rem; font-weight: 700; color: var(--muted); font-family: 'Courier New', monospace; }
+
+  /* BEFORE / AFTER */
+  .ba-wrap {
+    max-width: 900px; margin: 0 auto; padding: 0 24px 80px;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  }
+  .ba-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px 30px; }
+  .ba-card.before { border-color: #3b1212; }
+  .ba-card.after  { border-color: #0f2e1e; }
+  .ba-label { font-family: 'Courier New', monospace; font-size: .68rem; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 14px; }
+  .before .ba-label { color: #f87171; }
+  .after  .ba-label { color: var(--green); }
+  .ba-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .ba-card li { font-size: .87rem; color: var(--muted); display: flex; align-items: flex-start; gap: 8px; }
+  .ba-card li::before { flex-shrink: 0; margin-top: 2px; }
+  .before li::before { content: '✕'; color: #f87171; }
+  .after  li::before { content: '✓'; color: var(--green); }
+  .ba-arrow { width: 60px; text-align: center; font-size: 1.8rem; color: var(--cyan); }
+
+  /* SECTION TITLE */
+  .sec-title { text-align: center; padding: 0 24px 48px; }
+  .sec-title h2 { font-size: 2.2rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: 10px; }
+  .sec-title p { color: var(--muted); font-size: .95rem; }
+
+  /* PHASE DIVIDER */
+  .divider {
+    display: flex; align-items: center; gap: 16px;
+    max-width: 960px; margin: 0 auto 40px; padding: 0 24px;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+  .divider-label {
+    font-family: 'Courier New', monospace; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 100px; font-weight: 700;
+  }
+  .d-core  { color: var(--cyan);   background: rgba(0,212,255,.08);  border: 1px solid rgba(0,212,255,.2);  }
+  .d-adv   { color: var(--blue);   background: rgba(37,99,235,.08);   border: 1px solid rgba(37,99,235,.2);  }
+  .d-fw    { color: var(--pink);   background: rgba(236,72,153,.08);  border: 1px solid rgba(236,72,153,.2); }
+  .d-fin   { color: var(--amber);  background: rgba(245,158,11,.08);  border: 1px solid rgba(245,158,11,.2); }
+
+  /* JOURNEY */
+  .journey { max-width: 960px; margin: 0 auto; padding: 0 24px 80px; position: relative; }
+  .journey::before {
+    content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(to bottom, var(--cyan) 0%, var(--blue) 40%, var(--pink) 75%, var(--amber) 100%);
+    transform: translateX(-50%);
+  }
+
+  .phase { display: grid; grid-template-columns: 1fr 64px 1fr; align-items: start; margin-bottom: 52px; }
+
+  .pc {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px 26px;
+    transition: border-color .2s, transform .2s;
+  }
+
+  .phase:nth-child(odd)  .pc { grid-column: 1; grid-row: 1; }
+  .phase:nth-child(odd)  .pd { grid-column: 2; grid-row: 1; }
+  .phase:nth-child(odd)  .pe { grid-column: 3; grid-row: 1; }
+  .phase:nth-child(even) .pe { grid-column: 1; grid-row: 1; }
+  .phase:nth-child(even) .pd { grid-column: 2; grid-row: 1; }
+  .phase:nth-child(even) .pc { grid-column: 3; grid-row: 1; }
+
+  .pd { display: flex; flex-direction: column; align-items: center; padding-top: 18px; }
+  .dot {
+    width: 46px; height: 46px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Courier New', monospace; font-size: .72rem; font-weight: 700;
+    z-index: 1; border: 2px solid var(--bg);
+  }
+
+  /* dot colours */
+  .dc { background:#0d2535; color:var(--cyan);  }
+  .db { background:#0d1a3a; color:#60a5fa;      }
+  .dp { background:#2a0a1e; color:var(--pink);  }
+  .da { background:#2a1800; color:var(--amber); }
+  .dg { background:#0f2e1e; color:var(--green); }
+
+  /* track hover colours */
+  .tk-core .pc:hover { border-color: var(--cyan);  transform: translateY(-2px); }
+  .tk-adv  .pc:hover { border-color: var(--blue);  transform: translateY(-2px); }
+  .tk-fw   .pc:hover { border-color: var(--pink);  transform: translateY(-2px); }
+  .tk-fin  .pc:hover { border-color: var(--amber); transform: translateY(-2px); }
+
+  .ph { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .pt { font-size: 1rem; font-weight: 700; }
+  .hrs { font-family: 'Courier New', monospace; font-size: .72rem; border-radius: 6px; padding: 3px 10px; white-space: nowrap; flex-shrink: 0; }
+  .h-core { color:var(--cyan);  background:rgba(0,212,255,.1);  border:1px solid rgba(0,212,255,.25);  }
+  .h-adv  { color:#60a5fa;      background:rgba(37,99,235,.1);   border:1px solid rgba(37,99,235,.25);  }
+  .h-fw   { color:var(--pink);  background:rgba(236,72,153,.1);  border:1px solid rgba(236,72,153,.25); }
+  .h-fin  { color:var(--amber); background:rgba(245,158,11,.1);  border:1px solid rgba(245,158,11,.25); }
+
+  .outcome { font-size: .8rem; font-style: italic; margin-bottom: 12px; padding-bottom: 11px; border-bottom: 1px solid var(--border); }
+  .tk-core .outcome { color: var(--cyan);  }
+  .tk-adv  .outcome { color: #60a5fa;      }
+  .tk-fw   .outcome { color: var(--pink);  }
+  .tk-fin  .outcome { color: var(--amber); }
+
+  .tl { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .tl li { font-size: .81rem; color: var(--muted); display: flex; align-items: flex-start; gap: 7px; line-height: 1.4; }
+  .tl li::before { content: '›'; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .tk-core .tl li::before { color: var(--cyan);  }
+  .tk-adv  .tl li::before { color: #60a5fa;      }
+  .tk-fw   .tl li::before { color: var(--pink);  }
+  .tk-fin  .tl li::before { color: var(--amber); }
+
+  /* PROJECTS SHOWCASE */
+  .projects-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 64px 24px; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; max-width: 960px; margin: 0 auto; }
+  .proj-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    transition: border-color .2s, transform .2s;
+  }
+  .proj-card:hover { transform: translateY(-2px); }
+  .proj-card.p-js:hover   { border-color: var(--amber); }
+  .proj-card.p-rwd:hover  { border-color: var(--blue);  }
+  .proj-card.p-es6:hover  { border-color: var(--cyan);  }
+  .proj-card.p-ang:hover  { border-color: var(--cyan);  }
+  .proj-card.p-ngrx:hover { border-color: var(--violet);}
+  .proj-card.p-rxjs:hover { border-color: var(--pink);  }
+  .proj-card.p-test:hover { border-color: var(--green); }
+  .proj-icon { font-size: 1.8rem; margin-bottom: 10px; }
+  .proj-name { font-size: .9rem; font-weight: 700; margin-bottom: 4px; }
+  .proj-desc { font-size: .76rem; color: var(--muted); }
+
+  /* SKILLS */
+  .skills-section { padding: 72px 24px; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; max-width: 1000px; margin: 0 auto; }
+  .sk { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; transition: border-color .2s, transform .2s; }
+  .sk:hover { transform: translateY(-2px); }
+  .sk-c:hover { border-color: var(--cyan);   }
+  .sk-p:hover { border-color: var(--pink);   }
+  .sk-g:hover { border-color: var(--green);  }
+  .sk-a:hover { border-color: var(--amber);  }
+  .sk-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .sk-name { font-size: .88rem; font-weight: 700; margin-bottom: 4px; }
+  .sk-desc { font-size: .76rem; color: var(--muted); }
+
+  /* CTA */
+  .cta {
+    text-align: center; padding: 80px 24px 60px;
+    background: radial-gradient(ellipse 70% 80% at 50% 110%, #0b1f3a 0%, transparent 70%);
+  }
+  .cta h2 { font-size: 2.6rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: 14px; }
+  .cta p { color: var(--muted); margin-bottom: 36px; font-size: .95rem; }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; font-family: 'Courier New', monospace; font-size: .82rem; }
+  .contact-item {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 20px; color: var(--text); text-decoration: none; transition: border-color .2s;
+  }
+  .contact-item:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 2.2rem; }
+    .journey::before { left: 24px; }
+    .phase { grid-template-columns: 48px 1fr !important; }
+    .phase:nth-child(odd)  .pc,
+    .phase:nth-child(even) .pc { grid-column: 2; grid-row: 1; }
+    .phase:nth-child(odd)  .pd,
+    .phase:nth-child(even) .pd { grid-column: 1; grid-row: 1; }
+    .pe { display: none !important; }
+    .ba-wrap, .choice-banner { grid-template-columns: 1fr; }
+    .ba-arrow, .choice-or { transform: rotate(90deg); text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="pbar" id="pbar"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Steps Learning · Front-End Diploma</div>
+  <h1>Zero to<br><span class="c1">Front-End</span> <span class="c2">Developer</span></h1>
+  <p class="hero-sub">From your very first HTML tag to building a complete, tested, production-ready web application — with your choice of Angular or React as your framework.</p>
+  <div class="hero-stats">
+    <div class="stat-pill"><strong>160</strong><span>Total hours</span></div>
+    <div class="stat-pill"><strong>6</strong><span>Months</span></div>
+    <div class="stat-pill"><strong>14</strong><span>Technical modules</span></div>
+    <div class="stat-pill"><strong>7</strong><span>Real projects</span></div>
+    <div class="stat-pill"><strong>ISO</strong><span>9001:2015 certified</span></div>
+  </div>
+</section>
+
+<!-- FRAMEWORK CHOICE -->
+<div class="choice-banner">
+  <div class="choice-card angular">
+    <div class="choice-icon">🅰</div>
+    <div class="choice-name">Angular</div>
+    <div class="choice-hours">60 Hours</div>
+    <div class="choice-desc">TypeScript-first, opinionated, enterprise-grade. The framework behind major company products worldwide.</div>
+  </div>
+  <div class="choice-or">OR</div>
+  <div class="choice-card react">
+    <div class="choice-icon">⚛</div>
+    <div class="choice-name">React</div>
+    <div class="choice-hours">50 Hours</div>
+    <div class="choice-desc">Flexible, component-driven, the world's most popular UI library. Powers Facebook, Instagram, and thousands of startups.</div>
+  </div>
+</div>
+
+<!-- BEFORE / AFTER -->
+<div class="ba-wrap">
+  <div class="ba-card before">
+    <div class="ba-label">Day 1 — You start with</div>
+    <ul>
+      <li>No experience with code whatsoever</li>
+      <li>No idea what HTML, CSS, or JavaScript are</li>
+      <li>No portfolio or projects to show anyone</li>
+      <li>No framework knowledge</li>
+    </ul>
+  </div>
+  <div class="ba-arrow">→</div>
+  <div class="ba-card after">
+    <div class="ba-label">Month 6 — You can</div>
+    <ul>
+      <li>Build any UI a designer gives you</li>
+      <li>Write modern ES6+ and TypeScript confidently</li>
+      <li>Build full SPAs with Angular or React</li>
+      <li>Make your apps work on every screen and device</li>
+      <li>Test, debug, and deploy to the real web</li>
+      <li>Start freelancing or apply for a front-end role</li>
+    </ul>
+  </div>
+</div>
+
+<!-- JOURNEY -->
+<div class="sec-title">
+  <h2>Your 6-Month Learning Journey</h2>
+  <p>Every module unlocks the next. By the end, every piece connects.</p>
+</div>
+
+<div class="journey">
+
+  <!-- CORE WEB divider -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-label d-core">🌐 Core Web — Months 1–2</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- 1. HTML -->
+  <div class="phase tk-core">
+    <div class="pc">
+      <div class="ph"><div class="pt">HTML — The Skeleton of Every Website</div><div class="hrs h-core">6 hrs</div></div>
+      <div class="outcome">You go from "I've never written code" to building your first real web page.</div>
+      <ul class="tl">
+        <li>How the web works — what a browser actually does with a URL</li>
+        <li>Tags, attributes, and the structure every page shares</li>
+        <li>Forms — collecting input from users</li>
+        <li>Tables — displaying structured data</li>
+        <li>Metadata — setting up your page for search engines</li>
+      </ul>
+    </div>
+    <div class="pd"><div class="dot dc">01</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- 2. CSS -->
+  <div class="phase tk-core">
+    <div class="pe"></div>
+    <div class="pd"><div class="dot dc">02</div></div>
+    <div class="pc">
+      <div class="ph"><div class="pt">CSS — Making It Look Like a Real Website</div><div class="hrs h-core">4 hrs</div></div>
+      <div class="outcome">Your page stops looking like plain text and starts looking like something you'd actually visit.</div>
+      <ul class="tl">
+        <li>Selectors — targeting exactly the element you want to style</li>
+        <li>The box model — why things sit where they sit on screen</li>
+        <li>Typography, colours, and backgrounds</li>
+        <li>Pseudo-classes — hover, focus, and interactive states</li>
+        <li>Display and positioning — controlling layout flow</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. JavaScript -->
+  <div class="phase tk-core">
+    <div class="pc">
+      <div class="ph"><div class="pt">JavaScript & Advanced JS — Pages That Think and React</div><div class="hrs h-core">20 hrs</div></div>
+      <div class="outcome">Your pages stop being static documents — they respond, change, and communicate with servers.</div>
+      <ul class="tl">
+        <li>Variables, operators, and control structures — the logic of every program</li>
+        <li>Functions, objects, and arrays — organising your code</li>
+        <li>DOM manipulation — changing the page in real time without a refresh</li>
+        <li>Events — responding to clicks, scrolls, and keyboard input</li>
+        <li>AJAX and JSON — fetching live data from an API</li>
+        <li>Local storage — saving data in the browser between sessions</li>
+        <li>Async programming — timers and non-blocking operations</li>
+        <li>Error handling — writing code that doesn't crash silently</li>
+      </ul>
+    </div>
+    <div class="pd"><div class="dot dc">03</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- 4. HTML5 -->
+  <div class="phase tk-core">
+    <div class="pe"></div>
+    <div class="pd"><div class="dot dc">04</div></div>
+    <div class="pc">
+      <div class="ph"><div class="pt">HTML5 — Modern, Semantic & Accessible</div><div class="hrs h-core">8 hrs</div></div>
+      <div class="outcome">You write HTML that search engines rank and screen readers can navigate — the mark of a professional.</div>
+      <ul class="tl">
+        <li>Semantic elements — &lt;header&gt;, &lt;main&gt;, &lt;article&gt; and why they matter</li>
+        <li>Native multimedia — video and audio without plugins</li>
+        <li>SEO meta tags — helping people find your work</li>
+        <li>Accessibility — building for every user, not just some</li>
+        <li>New HTML5 features that replaced old hacks</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ADVANCED STYLING divider -->
+  <div class="divider" style="margin-top:12px;">
+    <div class="divider-line"></div>
+    <div class="divider-label d-adv">🎨 Advanced Styling — Months 2–3</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- 5. CSS3 -->
+  <div class="phase tk-adv">
+    <div class="pc">
+      <div class="ph"><div class="pt">CSS3 — Animations, Layouts & Visual Power</div><div class="hrs h-adv">8 hrs</div></div>
+      <div class="outcome">Your UIs move, breathe, and impress — without a single line of JavaScript for the visuals.</div>
+      <ul class="tl">
+        <li>Transitions and animations — smooth, intentional motion</li>
+        <li>2D & 3D transforms — rotate, scale, and skew elements</li>
+        <li>Flexbox and Grid — the two layout systems used in every modern project</li>
+        <li>Custom fonts, text effects, and advanced typography</li>
+        <li>Shadows, gradients, and visual effects</li>
+      </ul>
+    </div>
+    <div class="pd"><div class="dot db">05</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- 6. Responsive -->
+  <div class="phase tk-adv">
+    <div class="pe"></div>
+    <div class="pd"><div class="dot db">06</div></div>
+    <div class="pc">
+      <div class="ph"><div class="pt">Responsive Web Design — Every Screen, Every Device</div><div class="hrs h-adv">6 hrs</div></div>
+      <div class="outcome">Your pages look great on a phone, a tablet, and a widescreen monitor — automatically.</div>
+      <ul class="tl">
+        <li>Media queries — adapting your layout to any screen width</li>
+        <li>Mobile-first design — building small and scaling up</li>
+        <li>Fluid images and relative units — no more pixel-perfect breakage</li>
+        <li>Flexbox and Grid for responsive layouts in practice</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7. Bootstrap -->
+  <div class="phase tk-adv">
+    <div class="pc">
+      <div class="ph"><div class="pt">Bootstrap 5 — Build Fast with a Component Library</div><div class="hrs h-adv">6 hrs</div></div>
+      <div class="outcome">You build a complete, professional-looking multi-page website in hours, not days.</div>
+      <ul class="tl">
+        <li>The Bootstrap grid — responsive columns without a single media query</li>
+        <li>Ready-made components: navbars, modals, cards, carousels</li>
+        <li>Utility classes — spacing, colours, and display in one class name</li>
+        <li>JavaScript-powered components: dropdowns, tooltips, toasts</li>
+        <li>Bootstrap Icons library integrated into your designs</li>
+      </ul>
+    </div>
+    <div class="pd"><div class="dot db">07</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- 8. Tailwind -->
+  <div class="phase tk-adv">
+    <div class="pe"></div>
+    <div class="pd"><div class="dot db">08</div></div>
+    <div class="pc">
+      <div class="ph"><div class="pt">Tailwind CSS — Design System Thinking</div><div class="hrs h-adv">9 hrs</div></div>
+      <div class="outcome">You style UIs the way modern startups and product teams do — utility-first, fast to iterate, brand-consistent.</div>
+      <ul class="tl">
+        <li>Utility classes — no more naming CSS classes for every element</li>
+        <li>Hover, focus, and responsive variants built directly into class names</li>
+        <li>Custom configuration — make Tailwind match your own brand</li>
+        <li>Spacing, colour, and typography from a real design system</li>
+        <li>Directives and layers — combining Tailwind with custom CSS</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 9. SCSS -->
+  <div class="phase tk-adv">
+    <div class="pc">
+      <div class="ph"><div class="pt">SCSS — Professional CSS Architecture</div><div class="hrs h-adv">3 hrs</div></div>
+      <div class="outcome">You write CSS like a senior developer — scalable, maintainable, and DRY.</div>
+      <ul class="tl">
+        <li>Variables — change one value, update your whole colour system</li>
+        <li>Nesting — keep related styles grouped and readable</li>
+        <li>Mixins and extends — stop copying and pasting styles</li>
+        <li>Partials — split your styles into clean, organised files</li>
+        <li>Functions, operators, and loops — logic inside your CSS</li>
+      </ul>
+    </div>
+    <div class="pd"><div class="dot db">09</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- MODERN JS divider -->
+  <div class="divider" style="margin-top:12px;">
+    <div class="divider-line"></div>
+    <div class="divider-label d-adv">⚡ Modern JavaScript — Month 4</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- 10. ES6 -->
+  <div class="phase tk-adv">
+    <div class="pe"></div>
+    <div class="pd"><div class="dot db">10</div></div>
+    <div class="pc">
+      <div class="ph"><div class="pt">ES6 & Advanced JavaScript — Writing JS Like the Pros</div><div class="hrs h-adv">12 hrs</div></div>
+      <div class="outcome">You stop writing old-style JavaScript and start writing the modern syntax every framework expects and every employer looks for.</div>
+      <ul class="tl">
+        <li>Arrow functions, destructuring, and template literals — cleaner code immediately</li>
+        <li>Promises and async/await — handling asynchronous code without callback hell</li>
+        <li>ES6 modules — import and export between files the right way</li>
+        <li>Classes in ES6 — object-oriented JavaScript done properly</li>
+        <li>Spread and rest operators, Maps, Sets, and new array methods</li>
+        <li>Iterators, generators, and symbols — advanced patterns explained</li>
+        <li>Proxy & Reflect API — meta-programming for power users</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 11. TypeScript -->
+  <div class="phase tk-adv">
+    <div class="pc">
+      <div class="ph"><div class="pt">TypeScript — JavaScript with Safety and Scale</div><div class="hrs h-adv">6 hrs</div></div>
+      <div class="outcome">You catch bugs before they happen and write code that a whole team can read, refactor, and trust.</div>
+      <ul class="tl">
+        <li>Type annotations and inference — let TypeScript catch your mistakes before runtime</li>
+        <li>Interfaces, generics, and utility types — reusable, type-safe contracts</li>
+        <li>Advanced OOP in TypeScript — decorators, mixins, abstract classes</li>
+        <li>Async programming with full type safety</li>
+        <li>TypeScript with Angular and React — the combination every team uses</li>
+      </ul>
+    </div>
+    <div class="pd"><div class="dot db">11</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- FRAMEWORK divider -->
+  <div class="divider" style="margin-top:12px;">
+    <div class="divider-line"></div>
+    <div class="divider-label d-fw">🅰 ⚛ Framework Track — Months 5–6</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- 12. Angular OR React -->
+  <div class="phase tk-fw">
+    <div class="pe"></div>
+    <div class="pd"><div class="dot dp">12</div></div>
+    <div class="pc">
+      <div class="ph"><div class="pt">Angular (60 hrs) or React (50 hrs) — Your Choice</div><div class="hrs h-fw">50–60 hrs</div></div>
+      <div class="outcome">You build complete, production-grade Single Page Applications — the kind real companies ship to real users.</div>
+      <ul class="tl">
+        <li><strong style="color:#00d4ff">Angular:</strong> Components, data binding, routing, reactive forms, services, dependency injection, RxJS, NgRx state management, Signals, standalone components, unit testing, e2e testing</li>
+        <li><strong style="color:#ec4899">React:</strong> JSX, hooks (useState, useEffect, useContext), component composition, React Router, state management, fetching data, performance optimisation, testing with React Testing Library</li>
+        <li>Both tracks: Authentication flows, connecting to a real API, lazy loading, code splitting, deployment</li>
+        <li>Both tracks: Real project built from scratch during the module — not just exercises</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TOOLS divider -->
+  <div class="divider" style="margin-top:12px;">
+    <div class="divider-line"></div>
+    <div class="divider-label d-adv">🛠 Developer Tools — Month 5–6</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- 13. Git + Source Control -->
+  <div class="phase tk-adv">
+    <div class="pe"></div>
+    <div class="pd"><div class="dot db">13</div></div>
+    <div class="pc">
+      <div class="ph"><div class="pt">Source Control with Git & GitHub</div><div class="hrs h-adv">included</div></div>
+      <div class="outcome">You stop losing work and start collaborating — every employer expects Git from day one.</div>
+      <ul class="tl">
+        <li>Why source control exists — the problem it solves before you need it</li>
+        <li>Git basics — init, add, commit, status, log</li>
+        <li>GitHub fundamentals — remote repositories, push, pull, clone</li>
+        <li>Branches — working on features without breaking the main codebase</li>
+        <li>Merge and conflict resolution — handling when two people change the same file</li>
+        <li>Pull Requests and code reviews — the standard team workflow</li>
+        <li>Branching strategy — how real teams organise their Git history</li>
+        <li>Best practices — commit messages, .gitignore, keeping a clean history</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 14. AI for Developers -->
+  <div class="phase tk-adv">
+    <div class="pc">
+      <div class="ph"><div class="pt">AI for Developers — Work Smarter, Not Harder</div><div class="hrs h-adv">included</div></div>
+      <div class="outcome">You use AI as a multiplier — writing code faster, debugging smarter, and staying in control of the output.</div>
+      <ul class="tl">
+        <li>How to use AI tools effectively — not as a crutch but as a superpower</li>
+        <li>Prompt engineering basics — getting useful output from AI every time</li>
+        <li>AI for code generation and debugging — the right way to use it</li>
+        <li>AI for documentation and code review — saving hours on repetitive tasks</li>
+        <li>AI limitations and common mistakes — knowing when not to trust it</li>
+        <li>Security and privacy — what you should never send to an AI tool</li>
+        <li>Combining Git and AI workflows — the modern developer's daily toolkit</li>
+      </ul>
+    </div>
+    <div class="pd"><div class="dot db">14</div></div>
+    <div class="pe"></div>
+  </div>
+
+  <!-- CAREER divider -->
+  <div class="divider" style="margin-top:12px;">
+    <div class="divider-line"></div>
+    <div class="divider-label d-fin">🏁 Projects & Career — Month 6</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- 15. Graduation -->
+  <div class="phase tk-fin">
+    <div class="pe"></div>
+    <div class="pd"><div class="dot da">🏁</div></div>
+    <div class="pc">
+      <div class="ph"><div class="pt">Real Projects · Business · Freelancing</div><div class="hrs h-fin">6 hrs</div></div>
+      <div class="outcome">You graduate with a portfolio that proves you can build — and a plan to monetise it.</div>
+      <ul class="tl">
+        <li>Recipe Book SPA built with Angular — full real-world app using NgRx and RxJS</li>
+        <li>JavaScript project — DOM, events, async, and API integration combined</li>
+        <li>Responsive Web Design project — multi-device layout from scratch</li>
+        <li>ES6 project — modern JavaScript patterns applied in a real context</li>
+        <li>Unit testing and e2e testing project — shipping code you can actually trust</li>
+        <li>Business sessions — how the industry works, how to interview, how to price yourself</li>
+        <li>Freelancing sessions — platforms, proposals, and closing your first client</li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- /journey -->
+
+<!-- PROJECTS SHOWCASE -->
+<section class="projects-section">
+  <div class="sec-title" style="padding-bottom:40px;">
+    <h2>Projects you'll build</h2>
+    <p>Every project applies a full module — not a toy exercise, but something you can show in your portfolio.</p>
+  </div>
+  <div class="projects-grid">
+    <div class="proj-card p-js">
+      <div class="proj-icon">⚡</div>
+      <div class="proj-name">JavaScript Project</div>
+      <div class="proj-desc">DOM manipulation, events, API calls — all in one real interactive app</div>
+    </div>
+    <div class="proj-card p-rwd">
+      <div class="proj-icon">📱</div>
+      <div class="proj-name">RWD Project</div>
+      <div class="proj-desc">A full multi-page site that works perfectly on every screen size</div>
+    </div>
+    <div class="proj-card p-es6">
+      <div class="proj-icon">🧩</div>
+      <div class="proj-name">ES6 Project</div>
+      <div class="proj-desc">Modern JavaScript patterns: modules, async/await, classes in action</div>
+    </div>
+    <div class="proj-card p-ang">
+      <div class="proj-icon">📖</div>
+      <div class="proj-name">Recipe Book SPA</div>
+      <div class="proj-desc">A full Angular SPA with routing, reactive forms, and HTTP integration</div>
+    </div>
+    <div class="proj-card p-ngrx">
+      <div class="proj-icon">🔄</div>
+      <div class="proj-name">NgRx State App</div>
+      <div class="proj-desc">Professional state management applied in a complete application</div>
+    </div>
+    <div class="proj-card p-rxjs">
+      <div class="proj-icon">🌊</div>
+      <div class="proj-name">RxJS Project</div>
+      <div class="proj-desc">Reactive data streams — real-time UI updates with Observable patterns</div>
+    </div>
+    <div class="proj-card p-test">
+      <div class="proj-icon">✅</div>
+      <div class="proj-name">Testing Project</div>
+      <div class="proj-desc">Unit tests and e2e tests that prove your code works before deployment</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section">
+  <div class="sec-title" style="padding-bottom:40px;">
+    <h2>Skills you'll have when you graduate</h2>
+    <p>Each one is something real employers and clients pay for.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="sk sk-c">
+      <div class="sk-icon">🌐</div>
+      <div class="sk-name">HTML5 & CSS3</div>
+      <div class="sk-desc">Semantic, accessible, SEO-friendly markup and modern visual styling</div>
+    </div>
+    <div class="sk sk-c">
+      <div class="sk-icon">⚡</div>
+      <div class="sk-name">JavaScript & ES6+</div>
+      <div class="sk-desc">Modern JS — async, modules, classes, the full language</div>
+    </div>
+    <div class="sk sk-c">
+      <div class="sk-icon">📱</div>
+      <div class="sk-name">Responsive Design</div>
+      <div class="sk-desc">Bootstrap 5, Tailwind CSS, Flexbox, Grid, SCSS</div>
+    </div>
+    <div class="sk sk-c">
+      <div class="sk-icon">🔷</div>
+      <div class="sk-name">TypeScript</div>
+      <div class="sk-desc">Type-safe JavaScript the way every serious team writes it</div>
+    </div>
+    <div class="sk sk-p">
+      <div class="sk-icon">🅰</div>
+      <div class="sk-name">Angular</div>
+      <div class="sk-desc">Components, RxJS, NgRx, Signals — full enterprise SPA development</div>
+    </div>
+    <div class="sk sk-p">
+      <div class="sk-icon">⚛</div>
+      <div class="sk-name">React</div>
+      <div class="sk-desc">Hooks, state management, routing — the world's most popular UI library</div>
+    </div>
+    <div class="sk sk-g">
+      <div class="sk-icon">✅</div>
+      <div class="sk-name">Testing</div>
+      <div class="sk-desc">Unit tests, e2e tests, and code coverage reports — ship with confidence</div>
+    </div>
+    <div class="sk sk-a">
+      <div class="sk-icon">💼</div>
+      <div class="sk-name">Career-Ready</div>
+      <div class="sk-desc">Portfolio, freelance strategy, and a clear path to your first client or job</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Your front-end career<br>starts at <span style="color:var(--cyan)">Steps Learning</span></h2>
+  <p>ISO 9001:2015 certified · Instructors with 10+ years experience · Mentors who follow up · 0% interest installments · Free trial lecture</p>
+  <div class="contact-row">
+    <a class="contact-item" href="mailto:stepslearning.net@gmail.com">✉ stepslearning.net@gmail.com</a>
+    <a class="contact-item" href="tel:01012005254">📞 01012005254</a>
+    <a class="contact-item" href="https://stepslearning.net" target="_blank">🌐 stepslearning.net</a>
+    <span class="contact-item">📍 Dokki, 9 Tahrir St — 4th Floor</span>
+  </div>
+</section>
+
+<script>
+  const bar = document.getElementById('pbar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  });
+</script>
+</body>
+</html>
